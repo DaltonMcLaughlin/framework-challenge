@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./mvp.css">
     <title>Indie Band</title>
     <style>
+        nav a,
+        nav a:visited {
+            color: #b3b3b3;
+            text-decoration: none;
+        }
+        main h1 {
+            font-family: "Climate Crisis", sans-serif;
+        }
         main {
             align-items: center;
             background:
@@ -14,7 +25,7 @@
                     #151515 0%,
                     transparent 22%,
                     transparent 78%,
-                    #f5f0e8 100%
+                    #151515 100%
                 ),
                 url("./images/band-performing.jpg") center / cover no-repeat;
             display: flex;
@@ -23,6 +34,28 @@
             max-width: none;
             min-height: 100vh;
             padding: 0;
+        }
+        #live-dates {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #live-dates ul {
+            display: grid;
+            gap: 1rem;
+            grid-template-rows: repeat(5, minmax(0, 1fr));
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            width: min(100%, 800px);
+        }
+
+        @media (max-width: 600px) {
+            #live-dates ul {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
@@ -39,5 +72,29 @@
     <main>
         <h1>Indie Band Name</h1>
     </main>
+    <section id="live-dates">
+        <h1>U.S. Tour Dates</h1>
+        <ul>
+            <li>Detroit, MI</li>
+            <li>Cleveland, OH</li>
+        </ul>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from("#live-dates li", {
+            y: 30,
+            opacity: 0,
+            stagger: 0.15,
+            duration: 0.6,
+            scrollTrigger: {
+                trigger: "#live-dates",
+                start: "top 80%",
+                once: true
+            }
+        });
+    </script>
 </body>
 </html>
