@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./mvp.css">
-    <title>Indie Band</title>
+    <title>The Midnight Rovers</title>
     <style>
         nav a,
         nav a:visited {
@@ -16,6 +16,12 @@
         }
         main h1 {
             font-family: "Climate Crisis", sans-serif;
+        }
+        header {
+            padding-bottom: 1rem;
+        }
+        footer {
+            text-align: center;
         }
         main {
             align-items: center;
@@ -35,10 +41,16 @@
             min-height: 100vh;
             padding: 0;
         }
-        #live-dates {
+        #live-dates,
+        #listen {
             align-items: center;
             display: flex;
             flex-direction: column;
+        }
+        #band-sections {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         #live-dates ul {
@@ -53,6 +65,10 @@
         }
 
         @media (max-width: 600px) {
+            #band-sections {
+                grid-template-columns: 1fr;
+            }
+
             #live-dates ul {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -62,7 +78,7 @@
 <body>
     <header id="home">
         <nav>
-            <a href="#home">Home · Indie Band Name</a>
+            <a href="#home">Home · The Midnight Rovers</a>
             <ul>
                 <li><a href="#live-dates">Live Dates</a></li>
                 <li><a href="#listen">Listen Now</a></li>
@@ -70,15 +86,31 @@
         </nav>
     </header>
     <main>
-        <h1>Indie Band Name</h1>
+        <h1>The Midnight Rovers</h1>
     </main>
-    <section id="live-dates">
-        <h1>U.S. Tour Dates</h1>
-        <ul>
-            <li>Detroit, MI</li>
-            <li>Cleveland, OH</li>
-        </ul>
-    </section>
+    <div id="band-sections">
+        <section id="live-dates">
+            <h2>U.S. Tour Dates</h2>
+            <ul>
+                <li>Detroit, MI - March 12</li>
+                <li>Chicago, IL - March 24</li>
+                <li>Cleveland, OH - April 5</li>
+                <li>Indianapolis, IN - April 17</li>
+                <li>St. Louis, MO - May 2</li>
+                <li>Milwaukee, WI - May 15</li>
+            </ul>
+        </section>
+        <section id="listen">
+            <h2>Listen Now</h2>
+            <audio controls preload="metadata">
+                <source src="./music/echoes_of_lumen-indie-rock-music-grunge-nostalgia-586980.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+            </audio>
+        </section>
+    </div>
+    <footer>
+        <p>© The Midnight Rovers</p>
+    </footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
